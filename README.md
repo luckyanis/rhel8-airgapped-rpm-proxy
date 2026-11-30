@@ -13,9 +13,7 @@ Instead of maintaining storage-heavy full repository mirrors via `reposync`, thi
 
 ## Architecture Overview
 
-```text
 <img width="2752" height="1536" alt="gc5kk6gc5kk6gc5k" src="https://github.com/user-attachments/assets/d22c64c1-24a2-42ef-a490-e7394e6a9a30" />
-```
 
 ### Key Architectural Highlights
 * **Zero-Storage-Waste Caching:** Uses Nginx `proxy_cache` (`keys_zone=rpm_cache:100m`, `max_size=50g`, `inactive=90d`) to cache only requested packages, saving >80% disk space compared to `reposync`.
