@@ -14,23 +14,7 @@ Instead of maintaining storage-heavy full repository mirrors via `reposync`, thi
 ## Architecture Overview
 
 ```text
-[ Red Hat CDN (mTLS) ]   [ EPEL / Remi / Docker / NodeSource / Grafana / etc. ]
-          │                                         │
-          └────────────────────┬────────────────────┘
-                               ▼ (Outbound HTTPS / TCP 443)
-┌─────────────────────────────────────────────────────────────────────────┐
-│  Middleman Utility Server (RHEL 8 - Internet Connected)                 │
-│  ┌───────────────────────────────────────────────────────────────────┐  │
-│  │  Docker Container: nginx-middleman (network_mode: host)           │  │
-│  │  • Handles mTLS upstream auth to cdn.redhat.com                   │  │
-│  │  • Pull-through disk cache (/opt/repo-cache/nginx-cache)          │  │
-│  │  • Serves local GPG keys (/gpg-keys/) with autoindex              │  │
-│  └───────────────────────────────────────────────────────────────────┘  │
-└───────────────┬──────────────────────┬──────────────────────┬───────────┘
-                │ (Internal VPC / HTTP TCP 80 - Restricted)   │
-                ▼                      ▼                      ▼
-       [ UAT Workloads ]     [ Staging Workloads ]   [ Prod Workloads ]
-         (Air-Gapped)            (Air-Gapped)           (Air-Gapped)
+<img width="2752" height="1536" alt="gc5kk6gc5kk6gc5k" src="https://github.com/user-attachments/assets/d22c64c1-24a2-42ef-a490-e7394e6a9a30" />
 ```
 
 ### Key Architectural Highlights
